@@ -4,7 +4,7 @@ date: "December 12, 2026"
 location: "In-person, Nepal"
 category: "Seminar"
 isUpcoming: true
-registrationUrl: "https://ieee.pcampus.edu.np/forms/ieee-launchpad-2-0"
+registrationUrl: "https://forms.gle/3NjMFeS1sAnmWqZV7"
 description: "A flagship 6-hour in-person networking event uniting 140+ IEEE student members, Young Professionals, and industry experts across Nepal to bridge academia and industry."
 thumbnail: "/events/ieee-launchpad-2-0.jpg"
 ---
@@ -13,7 +13,7 @@ thumbnail: "/events/ieee-launchpad-2-0.jpg"
 
 **Date:** 12th December 2026  
 **Duration:** 6 Hours (In-person)  
-**Registration:** [Register Online](https://ieee.pcampus.edu.np/forms/ieee-launchpad-2-0)
+**Registration:** [Register Online](https://forms.gle/3NjMFeS1sAnmWqZV7)
 
 **IEEE LaunchPad 2.0** is a flagship 6-hour in-person networking event uniting 140+ IEEE student members, Young Professionals (YPs), and industry experts across Nepal, alongside live virtual addresses from IEEE Young Professionals based abroad.
 
@@ -32,7 +32,7 @@ Designed to bridge the gap between academia and industry, LaunchPad 2.0 helps en
 
 *The registration fee contributes toward lunch and high tea expenses.*
 
-- **IEEE Members:** NPR 150
+- **IEEE Members:** NPR 200
 - **Non-IEEE Members:** NPR 300
 
 ---
