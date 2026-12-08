@@ -55,6 +55,14 @@ const Footer: React.FC = () => {
                                 </Link>
                             </li>
                             <li>
+                                <Link
+                                    href="/apply"
+                                    className="hover:text-white transition-colors"
+                                >
+                                    Apply (2027 Committee)
+                                </Link>
+                            </li>
+                            <li>
                                 <a
                                     href="https://www.ieee.org"
                                     target="_blank"
