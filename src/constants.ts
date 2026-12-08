@@ -67,6 +67,8 @@ export const TEAM_DATA: Record<string, TeamData> = {
         role: "Webmaster",
         imageUrl: "/committee/2026/animesh-dhakal.png",
         linkedin: "https://www.linkedin.com/in/animeshdhakal/",
+        github: "https://github.com/animeshdhakal",
+        instagram: "https://www.instagram.com/animesh.dhakal",
         imageScale: 1.3,
         imageOffset: 10,
       },
