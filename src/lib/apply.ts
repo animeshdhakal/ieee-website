@@ -17,7 +17,7 @@ export const APPLY_CONFIG = {
   intro:
     "The IEEE Student Branch IOE - Pulchowk invites all IEEE Student Members at Pulchowk Campus to apply for Committee/Subcommittee Member and Officer positions for the year 2027.",
   formUrl: "https://forms.gle/oxJAV63ND15AFGRd9",
-  deadline: "26th December",
+  deadline: "20th December",
   contactEmail: "ieeestb@pcampus.edu.np",
   generalEligibility: [
     "Be an active IEEE Student Member at Pulchowk Campus.",
