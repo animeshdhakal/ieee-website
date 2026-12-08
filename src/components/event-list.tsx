@@ -1,7 +1,6 @@
 "use client";
 
 import React, { useState } from "react";
-import { motion } from "framer-motion";
 import { IeeeEvent, EventCategory } from "@/types";
 import EventCard from "@/components/event-card";
 import { Filter } from "lucide-react";
@@ -90,16 +89,9 @@ const EventList: React.FC<EventListProps> = ({ events }) => {
                 <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
                     {filteredEvents.length > 0 ? (
                         filteredEvents.map((event) => (
-                            <motion.div
-                                key={event.id}
-                                layout
-                                initial={{ opacity: 0, scale: 0.95 }}
-                                animate={{ opacity: 1, scale: 1 }}
-                                exit={{ opacity: 0, scale: 0.95 }}
-                                transition={{ duration: 0.3 }}
-                            >
+                            <div key={event.id} className="animate-fade-in-up">
                                 <EventCard event={event} />
-                            </motion.div>
+                            </div>
                         ))
                     ) : (
                         <div className="col-span-full text-center py-20 bg-white rounded-2xl border border-dashed border-gray-200">

@@ -1,5 +1,7 @@
 import { Committee, TeamMember, GalleryItem } from "./types";
 
+export const SITE_URL = "https://ieee.pcampus.edu.np";
+
 export const NAV_LINKS = [
   { label: "Home", path: "/" },
   { label: "Events", path: "/events" },

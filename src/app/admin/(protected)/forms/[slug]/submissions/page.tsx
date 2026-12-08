@@ -6,8 +6,7 @@ import { getFormBySlug } from "@/lib/forms";
 import { getFormSubmissions } from "@/actions/admin";
 import { ExportSubmissionsButton } from "@/components/admin/ExportSubmissionsButton";
 import type { FormField } from "@/lib/form-fields";
-
-const FORM_UPLOAD_BUCKET = "form-uploads";
+import { FORM_UPLOAD_BUCKET } from "@/utils/uploadImage";
 
 export async function generateMetadata({
   params,

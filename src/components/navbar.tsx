@@ -2,6 +2,7 @@
 
 import React, { useState, useEffect } from "react";
 import Link from "next/link";
+import Image from "next/image";
 import { usePathname } from "next/navigation";
 import { Menu, X } from "lucide-react";
 import { NAV_LINKS } from "@/constants";
@@ -49,13 +50,16 @@ const Navbar: React.FC = () => {
           {/* Logo Area */}
           <Link href="/" className="flex items-center space-x-2 group">
             <div className="relative h-10 w-auto">
-              <img
+              <Image
                 src={
                   isHome && !scrolled && !isOpen
                     ? "/logo-white.svg"
                     : "/logo-blue.svg"
                 }
                 alt="IEEE PSB Logo"
+                width={450}
+                height={57}
+                priority
                 className="h-10 w-auto object-contain transition-opacity duration-300"
               />
             </div>

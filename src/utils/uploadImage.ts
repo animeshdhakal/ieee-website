@@ -1,19 +1,16 @@
 import { createClient } from "@/utils/supabase/client";
 
-export const EVENT_IMAGE_BUCKET = "event-images";
-export const TEAM_IMAGE_BUCKET = "team-images";
 export const FORM_UPLOAD_BUCKET = "form-uploads";
 
 const MAX_BYTES = 5 * 1024 * 1024; // 5 MB
 
 /**
  * Uploads an image to a public Supabase Storage bucket and returns its public
- * URL. Runs in the browser using the signed-in admin's session. Defaults to the
- * `event-images` bucket; pass a bucket to target another (e.g. team photos).
+ * URL. Runs in the browser using the signed-in admin's session.
  */
 export async function uploadImage(
   file: File,
-  bucket: string = EVENT_IMAGE_BUCKET
+  bucket: string = FORM_UPLOAD_BUCKET
 ): Promise<string> {
   if (!file.type.startsWith("image/")) {
     throw new Error("Only image files are allowed.");

@@ -1,10 +1,7 @@
-"use client";
-
 import React from "react";
-import { motion } from "framer-motion";
 import { ChevronRight } from "lucide-react";
 import Link from "next/link";
-import ThreeBackground from "@/components/three-background";
+import ParticleBackground from "@/components/particle-background";
 
 const HomeHero: React.FC = () => {
     return (
@@ -15,15 +12,11 @@ const HomeHero: React.FC = () => {
                 <div className="absolute top-1/3 right-1/6 h-[34rem] w-[34rem] rounded-full bg-cyan-400/25 blur-[130px] animate-aurora-slow [animation-delay:-6s]" />
                 <div className="absolute bottom-0 left-1/3 h-[30rem] w-[30rem] rounded-full bg-violet-600/25 blur-[130px] animate-aurora [animation-delay:-11s]" />
             </div>
-            <ThreeBackground className="opacity-60" />
+            <ParticleBackground className="opacity-70" />
             <div className="absolute inset-0 bg-gradient-to-b from-transparent via-ieee-dark/20 to-ieee-dark/90 pointer-events-none"></div>
 
             <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
-                <motion.div
-                    initial={{ opacity: 0, y: 30 }}
-                    animate={{ opacity: 1, y: 0 }}
-                    transition={{ duration: 0.8, ease: "easeOut" }}
-                >
+                <div className="animate-fade-in-up">
                     <div className="inline-flex items-center gap-2.5 mb-6 text-blue-200/90">
                         <span className="h-1.5 w-1.5 rounded-full bg-blue-400" />
                         <span className="text-sm font-medium tracking-wide">
@@ -63,7 +56,7 @@ const HomeHero: React.FC = () => {
                             />
                         </Link>
                     </div>
-                </motion.div>
+                </div>
             </div>
         </section>
     );

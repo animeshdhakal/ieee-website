@@ -6,9 +6,21 @@
   --color-ieee-dark: #002855;
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-inter);
+  --font-sans: var(--font-jakarta), ui-sans-serif, system-ui, sans-serif;
   --animate-aurora: aurora 16s ease-in-out infinite;
   --animate-aurora-slow: aurora 24s ease-in-out infinite;
+  --animate-fade-in-up: fadeInUp 0.55s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 18px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
 }
 
 @keyframes aurora {
@@ -26,7 +38,6 @@
 :root {
   --background: #ffffff;
   --foreground: #171717;
-  --font-inter: "Inter", sans-serif;
 }
 
 @media (prefers-color-scheme: dark) {
@@ -47,9 +58,4 @@ body {
   &::-webkit-scrollbar {
     display: none;
   }
-}
-
-/* Custom styles for prose if needed, although Tailwind typography handles it usually */
-prose {
-  color: var(--foreground);
 }

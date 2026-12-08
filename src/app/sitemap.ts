@@ -1,11 +1,8 @@
-export const dynamic = "force-dynamic";
-
 import type { MetadataRoute } from "next";
 import { getAllPosts } from "@/lib/blogs";
 import { getAllEvents } from "@/lib/events";
 import { APPLY_ROLES } from "@/lib/apply";
-
-const SITE_URL = "https://ieeepsb.org";
+import { SITE_URL } from "@/constants";
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     const posts = await getAllPosts();

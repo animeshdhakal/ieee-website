@@ -1,5 +1,6 @@
 import React from "react";
 import Link from "next/link";
+import Image from "next/image";
 import { Mail, MapPin } from "lucide-react";
 import { Facebook, Linkedin, Instagram } from "@/components/icons";
 
@@ -11,9 +12,11 @@ const Footer: React.FC = () => {
                     {/* Brand Column */}
                     <div className="space-y-4">
                         <div className="mb-4">
-                            <img
+                            <Image
                                 src="/logo-white.svg"
                                 alt="IEEE PSB Logo"
+                                width={450}
+                                height={57}
                                 className="h-12 w-auto object-contain brightness-0 invert opacity-90"
                             />
                         </div>

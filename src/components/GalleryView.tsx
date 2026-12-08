@@ -1,13 +1,22 @@
 "use client";
 
-import React, { useState } from "react";
-import { motion, AnimatePresence } from "framer-motion";
+import React, { useEffect, useState } from "react";
+import Image from "next/image";
 import { GalleryItem } from "@/types";
 import { ZoomIn, X } from "lucide-react";
 
 export function GalleryView({ items }: { items: GalleryItem[] }) {
   const [selectedImage, setSelectedImage] = useState<GalleryItem | null>(null);
   const [filter, setFilter] = useState("All");
+
+  useEffect(() => {
+    if (!selectedImage) return;
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === "Escape") setSelectedImage(null);
+    };
+    window.addEventListener("keydown", onKeyDown);
+    return () => window.removeEventListener("keydown", onKeyDown);
+  }, [selectedImage]);
 
   const categories = [
     "All",
@@ -54,19 +63,17 @@ export function GalleryView({ items }: { items: GalleryItem[] }) {
           /* Gallery Grid */
           <div className="columns-1 md:columns-2 lg:columns-3 gap-6 space-y-6">
             {filteredImages.map((item) => (
-              <motion.div
+              <div
                 key={item.id}
-                layout
-                initial={{ opacity: 0, scale: 0.9 }}
-                animate={{ opacity: 1, scale: 1 }}
-                exit={{ opacity: 0, scale: 0.9 }}
                 className="break-inside-avoid relative group rounded-xl overflow-hidden cursor-pointer bg-gray-100"
                 onClick={() => setSelectedImage(item)}
               >
-                <img
+                <Image
                   src={item.imageUrl}
                   alt={item.title}
-                  loading="lazy"
+                  width={1200}
+                  height={900}
+                  sizes="(max-width: 768px) 100vw, (max-width: 1024px) 50vw, 33vw"
                   className="w-full h-auto object-cover transform transition-transform duration-700 group-hover:scale-105"
                 />
 
@@ -80,51 +87,48 @@ export function GalleryView({ items }: { items: GalleryItem[] }) {
                     <ZoomIn className="text-white" size={18} />
                   </div>
                 </div>
-              </motion.div>
+              </div>
             ))}
           </div>
         )}
       </div>
 
       {/* Lightbox Modal */}
-      <AnimatePresence>
-        {selectedImage && (
-          <motion.div
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            exit={{ opacity: 0 }}
-            className="fixed inset-0 z-[60] bg-black/95 backdrop-blur-sm flex items-center justify-center p-4"
+      {selectedImage && (
+        <div
+          className="fixed inset-0 z-[60] bg-black/95 backdrop-blur-sm flex items-center justify-center p-4"
+          onClick={() => setSelectedImage(null)}
+        >
+          <button
+            className="absolute top-6 right-6 text-white/70 hover:text-white transition-colors p-2"
             onClick={() => setSelectedImage(null)}
+            aria-label="Close lightbox"
           >
-            <button
-              className="absolute top-6 right-6 text-white/70 hover:text-white transition-colors p-2"
-              onClick={() => setSelectedImage(null)}
-            >
-              <X size={32} />
-            </button>
+            <X size={32} />
+          </button>
 
-            <div
-              className="max-w-5xl w-full max-h-[90vh] flex flex-col items-center"
-              onClick={(e) => e.stopPropagation()}
-            >
-              <motion.img
-                initial={{ opacity: 0, y: 20 }}
-                animate={{ opacity: 1, y: 0 }}
-                src={selectedImage.imageUrl}
-                alt={selectedImage.title}
-                className="max-h-[80vh] w-auto object-contain rounded-lg shadow-2xl mb-6"
-              />
+          <div
+            className="max-w-5xl w-full max-h-[90vh] flex flex-col items-center animate-fade-in-up"
+            onClick={(e) => e.stopPropagation()}
+          >
+            <Image
+              src={selectedImage.imageUrl}
+              alt={selectedImage.title}
+              width={1600}
+              height={1200}
+              sizes="90vw"
+              className="max-h-[80vh] w-auto h-auto object-contain rounded-lg shadow-2xl mb-6"
+            />
 
-              <div className="text-center text-white">
-                <h3 className="text-2xl font-bold mb-2">{selectedImage.title}</h3>
-                <p className="text-white/60 text-sm">
-                  {selectedImage.category} • {selectedImage.date}
-                </p>
-              </div>
+            <div className="text-center text-white">
+              <h3 className="text-2xl font-bold mb-2">{selectedImage.title}</h3>
+              <p className="text-white/60 text-sm">
+                {selectedImage.category} • {selectedImage.date}
+              </p>
             </div>
-          </motion.div>
-        )}
-      </AnimatePresence>
+          </div>
+        </div>
+      )}
     </div>
   );
 }

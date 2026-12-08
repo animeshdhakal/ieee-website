@@ -1,12 +1,17 @@
-export const dynamic = "force-dynamic";
-
 import Link from "next/link";
 import Image from "next/image";
 import { notFound } from "next/navigation";
 import type { Metadata } from "next";
 import { ArrowLeft, Calendar } from "lucide-react";
 import { Linkedin, Github, Instagram } from "@/components/icons";
-import { getTeamMemberHistory, type TeamMemberRecord } from "@/lib/team";
+import { getAllTeamMembers, getTeamMemberHistory, type TeamMemberRecord } from "@/lib/team";
+import { slugify } from "@/lib/form-fields";
+
+export async function generateStaticParams() {
+  const members = await getAllTeamMembers();
+  const slugs = Array.from(new Set(members.map((m) => slugify(m.name))));
+  return slugs.map((slug) => ({ slug }));
+}
 
 const SECTION_LABELS: Record<string, string> = {
   officers: "Executive Officer",

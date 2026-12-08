@@ -1,9 +1,15 @@
 import React from "react";
 import type { Metadata } from "next";
 import Link from "next/link";
+import Image from "next/image";
+import { notFound } from "next/navigation";
 import { ArrowLeft, Calendar, MapPin, ArrowRight } from "lucide-react";
-import { getEventBySlug, getAllEvents } from "@/lib/events";
+import { getEventBySlug, getAllEvents, getEventSlugs } from "@/lib/events";
 import ReactMarkdown from "react-markdown";
+
+export function generateStaticParams() {
+    return getEventSlugs().map((id) => ({ id }));
+}
 
 export async function generateMetadata({
     params,
@@ -33,8 +39,6 @@ export async function generateMetadata({
     };
 }
 
-export const dynamic = "force-dynamic";
-
 export default async function EventPage({
     params,
 }: {
@@ -44,21 +48,7 @@ export default async function EventPage({
     const eventData = getEventBySlug(id);
 
     if (!eventData) {
-        return (
-            <div className="min-h-screen flex items-center justify-center bg-gray-50">
-                <div className="text-center">
-                    <h2 className="text-2xl font-bold text-gray-900 mb-2">
-                        Event Not Found
-                    </h2>
-                    <Link
-                        href="/events"
-                        className="text-ieee-blue hover:underline"
-                    >
-                        Return to Events
-                    </Link>
-                </div>
-            </div>
-        );
+        notFound();
     }
 
     const allEvents = getAllEvents();
@@ -131,9 +121,13 @@ export default async function EventPage({
             <div className="max-w-3xl mx-auto px-4 sm:px-6">
                 {eventData.thumbnail && (
                     <div className="mb-12 rounded-xl overflow-hidden shadow-lg">
-                        <img
+                        <Image
                             src={eventData.thumbnail}
                             alt={eventData.title}
+                            width={1200}
+                            height={800}
+                            sizes="(max-width: 768px) 100vw, 768px"
+                            priority
                             className="w-full h-auto"
                         />
                     </div>

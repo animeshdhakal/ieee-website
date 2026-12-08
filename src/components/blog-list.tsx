@@ -1,7 +1,6 @@
 "use client";
 
 import React, { useState } from "react";
-import { motion } from "framer-motion";
 import { Search, Filter } from "lucide-react";
 import BlogCard from "@/components/blog-card";
 import { BlogPost } from "@/types";
@@ -86,17 +85,13 @@ const BlogList: React.FC<BlogListProps> = ({ posts }) => {
 
                 {/* Featured Post */}
                 {featuredPost && selectedCategory === "All" && !searchQuery && (
-                    <motion.div
-                        initial={{ opacity: 0, y: 20 }}
-                        animate={{ opacity: 1, y: 0 }}
-                        className="mb-12"
-                    >
+                    <div className="mb-12 animate-fade-in-up">
                         <h2 className="text-lg font-semibold text-gray-900 mb-4 flex items-center">
                             <span className="w-2 h-8 bg-ieee-blue rounded-full mr-3"></span>
                             Featured Story
                         </h2>
                         <BlogCard post={featuredPost} featured={true} />
-                    </motion.div>
+                    </div>
                 )}
 
                 {/* Posts Grid */}
@@ -104,15 +99,10 @@ const BlogList: React.FC<BlogListProps> = ({ posts }) => {
                     {(selectedCategory === "All" && !searchQuery
                         ? otherPosts
                         : filteredPosts
-                    ).map((post, idx) => (
-                        <motion.div
-                            key={post.id}
-                            initial={{ opacity: 0, y: 20 }}
-                            animate={{ opacity: 1, y: 0 }}
-                            transition={{ delay: idx * 0.1 }}
-                        >
+                    ).map((post) => (
+                        <div key={post.id} className="animate-fade-in-up">
                             <BlogCard post={post} />
-                        </motion.div>
+                        </div>
                     ))}
                 </div>
 
