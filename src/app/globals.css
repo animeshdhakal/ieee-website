@@ -6,7 +6,7 @@
   --color-ieee-dark: #002855;
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-jakarta), ui-sans-serif, system-ui, sans-serif;
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
   --animate-aurora: aurora 16s ease-in-out infinite;
   --animate-aurora-slow: aurora 24s ease-in-out infinite;
   --animate-fade-in-up: fadeInUp 0.55s cubic-bezier(0.22, 1, 0.36, 1) both;
